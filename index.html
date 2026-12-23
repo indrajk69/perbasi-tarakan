@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permohonan Surat Rekomendasi — PERBASI Kota Tarakan</title>
+<meta name="description" content="Ajukan permohonan surat rekomendasi event pertandingan basket ke PERBASI Kota Tarakan secara online.">
+<style>
+  :root{
+    --green:#0b5d3b; --green-dark:#07402a; --gold:#c9a227; --gold-soft:#f6ecd2;
+    --bg:#f4f7f4; --card:#ffffff; --text:#1c2b22; --muted:#5b6b60; --line:#dbe4dc;
+    --danger:#b3261e; --ok:#0b5d3b; --warn:#8a6100; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+  header{background:linear-gradient(135deg,var(--green-dark),var(--green));color:#fff;padding:22px 16px 18px;text-align:center}
+  header .ball{font-size:34px;line-height:1}
+  header h1{margin:6px 0 2px;font-size:21px}
+  header p{margin:0;color:#d8ecdf;font-size:14px}
+  .goldbar{height:4px;background:var(--gold)}
+  main{max-width:760px;margin:0 auto;padding:16px 14px 48px}
+  nav.tabs{display:flex;gap:8px;margin:4px 0 16px}
+  nav.tabs button{flex:1;min-height:52px;border:2px solid var(--line);background:var(--card);border-radius:12px;font-size:15px;font-weight:600;color:var(--muted);cursor:pointer;padding:8px 4px}
+  nav.tabs button[aria-selected="true"]{border-color:var(--green);color:var(--green);background:#eaf4ee}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px;margin-bottom:16px}
+  h2{margin:0 0 6px;font-size:18px}
+  h3{margin:18px 0 8px;font-size:16px}
+  .muted{color:var(--muted);font-size:14px}
+  .steps{display:flex;gap:6px;margin:12px 0 18px}
+  .steps span{flex:1;text-align:center;font-size:12px;font-weight:600;color:var(--muted);padding:8px 2px;border-radius:8px;background:#eef3ef}
+  .steps span.active{background:var(--green);color:#fff}
+  .steps span.done{background:var(--gold-soft);color:var(--warn)}
+  label{display:block;font-weight:600;font-size:14px;margin:14px 0 5px}
+  label .req{color:var(--danger)}
+  input,select,textarea{width:100%;min-height:50px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:var(--text)}
+  textarea{min-height:96px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:3px solid #bfe0cd;border-color:var(--green)}
+  .hint{font-size:13px;color:var(--muted);margin-top:4px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:560px){.row2{grid-template-columns:1fr}}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 20px;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none}
+  .btn-primary{background:var(--green);color:#fff}
+  .btn-primary:disabled{background:#9db8a8;cursor:wait}
+  .btn-ghost{background:#fff;border:2px solid var(--line);color:var(--text)}
+  .btn-gold{background:var(--gold);color:#231a00}
+  .btn-danger{background:var(--danger);color:#fff}
+  .btn-small{min-height:44px;padding:8px 14px;font-size:14px}
+  .btnrow{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+  .btnrow .btn{flex:1}
+  .alert{border-radius:12px;padding:14px 16px;margin:14px 0;font-size:15px}
+  .alert-ok{background:#e6f4ec;border:1px solid #9fd3b4}
+  .alert-err{background:#fdecea;border:1px solid #f2b8b5;color:#7a1712}
+  .alert-warn{background:#fff6dd;border:1px solid #ecd28a;color:#5f4500}
+  .alert-info{background:#eef3ef;border:1px solid var(--line)}
+  .codebox{font-size:24px;font-weight:800;letter-spacing:1px;text-align:center;background:var(--gold-soft);border:2px dashed var(--gold);border-radius:12px;padding:16px 8px;margin:14px 0;word-break:break-all}
+  .badge{display:inline-block;padding:3px 12px;border-radius:999px;font-size:13px;font-weight:700}
+  .badge-menunggu{background:#fff3cf;color:var(--warn)}
+  .badge-disetujui{background:#d9f0e2;color:var(--ok)}
+  .badge-ditolak{background:#fdecea;color:var(--danger)}
+  .badge-perlu_revisi{background:#ffe8d6;color:#8a4b00}
+  dl.detail{display:grid;grid-template-columns:170px 1fr;gap:6px 14px;margin:12px 0}
+  dl.detail dt{font-weight:600;color:var(--muted);font-size:14px}
+  dl.detail dd{margin:0;word-break:break-word}
+  @media (max-width:560px){dl.detail{grid-template-columns:1fr}dl.detail dt{margin-top:8px}}
+  .appitem{border:1.5px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;background:#fff;cursor:pointer;width:100%;text-align:left;font-family:inherit;font-size:15px}
+  .appitem:hover{border-color:var(--green)}
+  .appitem .top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+  .checkline{display:flex;gap:12px;align-items:flex-start;margin-top:16px;background:#f8faf8;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .checkline input{width:26px;height:26px;min-height:26px;flex:none;margin-top:2px}
+  .hidden{display:none!important}
+  table.log{width:100%;border-collapse:collapse;font-size:13px}
+  table.log th,table.log td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+  .tablewrap{overflow-x:auto}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px}
+  .toolbar{display:grid;grid-template-columns:1fr 190px;gap:10px;margin:12px 0}
+  @media (max-width:560px){.toolbar{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="ball" aria-hidden="true">🏀</div>
+  <h1>Permohonan Surat Rekomendasi</h1>
+  <p>PERBASI Kota Tarakan — Event Pertandingan Basket</p>
+</header>
+<div class="goldbar"></div>
+
+<main>
+  <div id="not-configured" class="alert alert-warn hidden" role="alert">
+    <strong>Aplikasi belum dihubungkan.</strong><br>
+    Halaman ini sudah siap, tetapi database-nya belum disambungkan oleh pengelola.
+    Silakan kembali lagi nanti, atau hubungi pengelola PERBASI Kota Tarakan.
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="Menu utama">
+    <button id="tab-ajukan" role="tab" aria-selected="true">📝 Ajukan Permohonan</button>
+    <button id="tab-status" role="tab" aria-selected="false">🔎 Cek Status</button>
+    <button id="tab-admin" role="tab" aria-selected="false">🔐 Admin</button>
+  </nav>
+
+  <!-- ============ TAB AJUKAN ============ -->
+  <section id="panel-ajukan" role="tabpanel">
+    <form id="form-ajukan" class="card" novalidate>
+      <h2>Formulir Permohonan</h2>
+      <p class="muted">Isi 3 langkah berikut. Setelah terkirim, Anda menerima <strong>kode permohonan</strong> untuk memeriksa status persetujuan.</p>
+      <div class="steps" aria-hidden="true">
+        <span id="stepdot-1" class="active">1. Data Pemohon</span>
+        <span id="stepdot-2">2. Data Event</span>
+        <span id="stepdot-3">3. Konfirmasi</span>
+      </div>
+
+      <fieldset id="step-1" style="border:none;margin:0;padding:0">
+        <label for="f-applicant_name">Nama penanggung jawab <span class="req">*</span></label>
+        <input id="f-applicant_name" autocomplete="name" maxlength="120" required>
+        <label for="f-organization">Nama EO / organisasi <span class="req">*</span></label>
+        <input id="f-organization" autocomplete="organization" maxlength="160" required>
+        <label for="f-position">Jabatan</label>
+        <input id="f-position" maxlength="120" placeholder="mis. Ketua Panitia">
+        <div class="row2">
+          <div>
+            <label for="f-whatsapp">Nomor WhatsApp aktif <span class="req">*</span></label>
+            <input id="f-whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" required>
+          </div>
+          <div>
+            <label for="f-email">Email aktif <span class="req">*</span></label>
+            <input id="f-email" type="email" autocomplete="email" placeholder="nama@email.com" required>
+          </div>
+        </div>
+        <label for="f-address_city">Alamat / kota</label>
+        <input id="f-address_city" autocomplete="address-level2" maxlength="200" placeholder="mis. Tarakan">
+        <div class="btnrow"><button type="button" class="btn btn-primary" id="btn-next-1">Lanjut ke Data Event →</button></div>
+      </fieldset>
+
+      <fieldset id="step-2" class="hidden" style="border:none;margin:0;padding:0">
+        <label for="f-event_name">Nama event <span class="req">*</span></label>
+        <input id="f-event_name" maxlength="200" placeholder="mis. Tarakan Basketball Cup 2027" required>
+        <label for="f-category">Kategori / kelompok umur</label>
+        <input id="f-category" maxlength="160" placeholder="mis. KU-16, KU-18, Senior, 3x3">
+        <label for="f-venue">Venue / tempat pertandingan <span class="req">*</span></label>
+        <input id="f-venue" maxlength="200" required>
+        <label for="f-venue_address">Alamat venue</label>
+        <input id="f-venue_address" maxlength="300">
+        <div class="row2">
+          <div>
+            <label for="f-start_date">Tanggal mulai <span class="req">*</span></label>
+            <input id="f-start_date" type="date" required>
+          </div>
+          <div>
+            <label for="f-end_date">Tanggal selesai <span class="req">*</span></label>
+            <input id="f-end_date" type="date" required>
+          </div>
+        </div>
+        <div class="row2">
+          <div>
+            <label for="f-estimated_teams">Estimasi jumlah tim</label>
+            <input id="f-estimated_teams" type="number" min="0" max="100000" inputmode="numeric">
+          </div>
+          <div>
+            <label for="f-estimated_participants">Estimasi jumlah peserta</label>
+            <input id="f-estimated_participants" type="number" min="0" max="1000000" inputmode="numeric">
+          </div>
+        </div>
+        <label for="f-purpose">Tujuan / keperluan surat rekomendasi <span class="req">*</span></label>
+        <textarea id="f-purpose" maxlength="2000" placeholder="Jelaskan singkat keperluan rekomendasi, mis. perizinan venue, sponsor, dukungan instansi…" required></textarea>
+        <label for="f-notes">Catatan tambahan</label>
+        <textarea id="f-notes" maxlength="2000"></textarea>
+        <div class="btnrow">
+          <button type="button" class="btn btn-ghost" id="btn-back-2">← Kembali</button>
+          <button type="button" class="btn btn-primary" id="btn-next-2">Lanjut ke Konfirmasi →</button>
+        </div>
+      </fieldset>
+
+      <fieldset id="step-3" class="hidden" style="border:none;margin:0;padding:0">
+        <h3 style="margin-top:0">Periksa kembali</h3>
+        <dl class="detail" id="review-box"></dl>
+        <label for="f-attachment">Lampiran proposal (opsional)</label>
+        <input id="f-attachment" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx,application/pdf,image/jpeg,image/png,image/webp,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+        <p class="hint">PDF, gambar, atau dokumen Word. Maksimal 10 MB.</p>
+        <div class="checkline">
+          <input type="checkbox" id="f-statement">
+          <label for="f-statement" style="margin:0;font-weight:500">
+            Saya menyatakan data yang saya isi benar dan saya bertanggung jawab atas penyelenggaraan event ini, serta bersedia mengikuti ketentuan PERBASI Kota Tarakan. <span class="req">*</span>
+          </label>
+        </div>
+        <div id="submit-msg"></div>
+        <div class="btnrow">
+          <button type="button" class="btn btn-ghost" id="btn-back-3">← Kembali</button>
+          <button type="submit" class="btn btn-primary" id="btn-submit">Kirim Permohonan</button>
+        </div>
+      </fieldset>
+    </form>
+
+    <div id="submit-success" class="card hidden" role="status">
+      <h2>✅ Permohonan Terkirim</h2>
+      <p>Terima kasih. Permohonan Anda berstatus <span class="badge badge-menunggu">Menunggu Persetujuan</span> dan admin PERBASI Kota Tarakan sudah diberi tahu.</p>
+      <p class="muted" style="margin-bottom:0">Kode permohonan Anda:</p>
+      <div class="codebox" id="success-code">-</div>
+      <div id="success-attachment-msg"></div>
+      <p><strong>Simpan kode ini.</strong> Gunakan kode + nomor WhatsApp/email yang Anda daftarkan pada tab <strong>Cek Status</strong> untuk melihat hasil persetujuan.</p>
+      <div class="btnrow">
+        <button type="button" class="btn btn-ghost" id="btn-copy-code">📋 Salin Kode</button>
+        <button type="button" class="btn btn-primary" id="btn-goto-status">Cek Status</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TAB CEK STATUS ============ -->
+  <section id="panel-status" class="hidden" role="tabpanel">
+    <form id="form-status" class="card">
+      <h2>Cek Status Permohonan</h2>
+      <p class="muted">Masukkan kode permohonan dan nomor WhatsApp atau email yang sama seperti saat mengajukan.</p>
+      <label for="s-code">Kode permohonan <span class="req">*</span></label>
+      <input id="s-code" placeholder="PRB-TRK-20261223-XXXX" autocapitalize="characters" required>
+      <label for="s-contact">WhatsApp / email terdaftar <span class="req">*</span></label>
+      <input id="s-contact" placeholder="08xxxxxxxxxx atau nama@email.com" required>
+      <div id="status-msg"></div>
+      <div class="btnrow"><button type="submit" class="btn btn-primary" id="btn-check">Periksa Status</button></div>
+      <div id="status-result"></div>
+    </form>
+  </section>
+
+  <!-- ============ TAB ADMIN ============ -->
+  <section id="panel-admin" class="hidden" role="tabpanel">
+    <form id="form-login" class="card">
+      <h2>Login Admin</h2>
+      <p class="muted">Khusus pengelola PERBASI Kota Tarakan.</p>
+      <label for="a-email">Email admin</label>
+      <input id="a-email" type="email" autocomplete="username" required>
+      <label for="a-password">Password</label>
+      <input id="a-password" type="password" autocomplete="current-password" required>
+      <div id="login-msg"></div>
+      <div class="btnrow"><button type="submit" class="btn btn-primary" id="btn-login">Masuk</button></div>
+    </form>
+
+    <div id="admin-area" class="hidden">
+      <div class="card">
+        <h2>Panel Admin</h2>
+        <p class="muted" id="admin-who"></p>
+        <div class="btnrow" style="margin-top:8px">
+          <button type="button" class="btn btn-ghost btn-small" id="btn-refresh">🔄 Muat Ulang</button>
+          <button type="button" class="btn btn-gold btn-small" id="btn-test-notif">🔔 Tes Notifikasi</button>
+          <button type="button" class="btn btn-ghost btn-small" id="btn-export">⬇️ Ekspor CSV</button>
+          <button type="button" class="btn btn-danger btn-small" id="btn-logout">Keluar</button>
+        </div>
+        <div id="admin-msg"></div>
+        <div class="toolbar">
+          <input id="admin-search" type="search" placeholder="Cari kode, EO, event, pemohon…" aria-label="Cari permohonan">
+          <select id="admin-filter" aria-label="Filter status">
+            <option value="">Semua status</option>
+            <option value="menunggu">Menunggu</option>
+            <option value="disetujui">Disetujui</option>
+            <option value="ditolak">Ditolak</option>
+            <option value="perlu_revisi">Perlu revisi</option>
+          </select>
+        </div>
+        <p class="muted" id="admin-count"></p>
+        <div id="admin-list"></div>
+      </div>
+
+      <div class="card hidden" id="admin-detail-card">
+        <h2>Detail Permohonan</h2>
+        <div id="admin-detail"></div>
+        <label for="d-letter">Nomor surat rekomendasi (bila disetujui)</label>
+        <input id="d-letter" maxlength="120" placeholder="mis. 001/PERBASI-TRK/I/2027">
+        <label for="d-note">Catatan admin untuk pemohon</label>
+        <textarea id="d-note" maxlength="2000" placeholder="Catatan ini terlihat oleh pemohon saat cek status."></textarea>
+        <div id="decision-msg"></div>
+        <div class="btnrow">
+          <button type="button" class="btn btn-primary" data-decision="disetujui">✅ Setujui</button>
+          <button type="button" class="btn btn-gold" data-decision="perlu_revisi">✏️ Minta Revisi</button>
+          <button type="button" class="btn btn-danger" data-decision="ditolak">❌ Tolak</button>
+        </div>
+        <div class="btnrow">
+          <button type="button" class="btn btn-ghost btn-small" id="btn-attachment">📎 Buka Lampiran</button>
+          <button type="button" class="btn btn-ghost btn-small" id="btn-retry-notif">🔔 Kirim Ulang Notifikasi</button>
+          <button type="button" class="btn btn-danger btn-small" id="btn-delete-app">🗑️ Hapus Permohonan</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Log Notifikasi</h2>
+        <p class="muted">Riwayat pengiriman email &amp; WhatsApp ke admin (50 terakhir).</p>
+        <div class="tablewrap"><table class="log">
+          <thead><tr><th>Waktu</th><th>Kode</th><th>Kanal</th><th>Status</th><th>Detail</th></tr></thead>
+          <tbody id="log-body"><tr><td colspan="5" class="muted">Memuat…</td></tr></tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>PERBASI Kota Tarakan • Permohonan surat rekomendasi event basket</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+"use strict";
+/* ============================================================
+   KONFIGURASI — diisi Muse setelah pengguna mengirim
+   Project URL + anon/publishable key dari Supabase.
+   Anon key memang publik; data dilindungi RLS di database.
+   JANGAN menaruh service_role key / token Fonnte / API key
+   Resend di berkas ini.
+   ============================================================ */
+const SUPABASE_URL = "https://lazdkirmprebbqbpwwup.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_2HWE7V-J5Tc92dGMHrdXJA_IdX6QLAT";
+const ADMIN_EMAIL = "perbasitarakanofficial@gmail.com";
+
+const configured =
+  SUPABASE_URL.startsWith("https://") &&
+  SUPABASE_ANON_KEY.length > 20 &&
+  !SUPABASE_ANON_KEY.includes("GANTI");
+
+let sb = null;
+if (configured && window.supabase) {
+  sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+} else {
+  document.getElementById("not-configured").classList.remove("hidden");
+}
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const STATUS_LABEL = {
+  menunggu: "Menunggu Persetujuan",
+  disetujui: "Disetujui",
+  ditolak: "Ditolak",
+  perlu_revisi: "Perlu Revisi",
+};
+const badge = (st) => `<span class="badge badge-${esc(st)}">${esc(STATUS_LABEL[st] || st)}</span>`;
+function fmtDate(d) {
+  if (!d) return "-";
+  const date = new Date(String(d).slice(0, 10) + "T00:00:00+08:00");
+  return isNaN(date) ? String(d) : date.toLocaleDateString("id-ID",
+    { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Makassar" });
+}
+function fmtDateTime(d) {
+  if (!d) return "-";
+  const date = new Date(d);
+  return isNaN(date) ? String(d) : date.toLocaleString("id-ID",
+    { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Makassar" }) + " WITA";
+}
+function showMsg(el, type, html) {
+  el.innerHTML = html ? `<div class="alert alert-${type}" role="alert">${html}</div>` : "";
+}
+function friendlyError(err) {
+  const m = (err && err.message) ? err.message : String(err || "");
+  if (/failed to fetch|network/i.test(m)) return "Koneksi bermasalah. Periksa internet Anda lalu coba lagi.";
+  return m || "Terjadi kesalahan, silakan coba lagi.";
+}
+
+/* ---------- Tab ---------- */
+const tabs = ["ajukan", "status", "admin"];
+function showTab(name) {
+  tabs.forEach((t) => {
+    $("tab-" + t).setAttribute("aria-selected", t === name ? "true" : "false");
+    $("panel-" + t).classList.toggle("hidden", t !== name);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+tabs.forEach((t) => $("tab-" + t).addEventListener("click", () => showTab(t)));
+
+/* ---------- Formulir 3 langkah ---------- */
+let currentStep = 1;
+function showStep(n) {
+  currentStep = n;
+  [1, 2, 3].forEach((i) => {
+    $("step-" + i).classList.toggle("hidden", i !== n);
+    const dot = $("stepdot-" + i);
+    dot.className = i === n ? "active" : (i < n ? "done" : "");
+  });
+  if (n === 3) renderReview();
+}
+const val = (id) => $("f-" + id).value.trim();
+function requireFields(ids) {
+  for (const id of ids) {
+    const el = $("f-" + id);
+    if (!el.value.trim()) { el.focus(); el.reportValidity(); return false; }
+  }
+  return true;
+}
+$("btn-next-1").addEventListener("click", () => {
+  if (!requireFields(["applicant_name", "organization", "whatsapp", "email"])) return;
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val("email"))) {
+    alert("Alamat email tidak valid."); $("f-email").focus(); return;
+  }
+  const digits = val("whatsapp").replace(/\D/g, "");
+  if (digits.length < 10 || digits.length > 15) {
+    alert("Nomor WhatsApp tidak valid."); $("f-whatsapp").focus(); return;
+  }
+  showStep(2);
+});
+$("btn-back-2").addEventListener("click", () => showStep(1));
+$("btn-next-2").addEventListener("click", () => {
+  if (!requireFields(["event_name", "venue", "start_date", "end_date", "purpose"])) return;
+  if (val("end_date") < val("start_date")) {
+    alert("Tanggal selesai tidak boleh sebelum tanggal mulai."); $("f-end_date").focus(); return;
+  }
+  showStep(3);
+});
+$("btn-back-3").addEventListener("click", () => showStep(2));
+
+function renderReview() {
+  const rows = [
+    ["Penanggung jawab", val("applicant_name")],
+    ["EO / organisasi", val("organization")],
+    ["Jabatan", val("position")],
+    ["WhatsApp", val("whatsapp")],
+    ["Email", val("email")],
+    ["Alamat / kota", val("address_city")],
+    ["Nama event", val("event_name")],
+    ["Kategori", val("category")],
+    ["Venue", val("venue")],
+    ["Alamat venue", val("venue_address")],
+    ["Tanggal", fmtDate(val("start_date")) + " s.d. " + fmtDate(val("end_date"))],
+    ["Estimasi tim / peserta", (val("estimated_teams") || "-") + " tim / " + (val("estimated_participants") || "-") + " peserta"],
+    ["Tujuan rekomendasi", val("purpose")],
+    ["Catatan", val("notes")],
+  ];
+  $("review-box").innerHTML = rows
+    .map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v || "-")}</dd>`).join("");
+}
+
+let lastCode = "";
+$("form-ajukan").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const msg = $("submit-msg");
+  if (!sb) { showMsg(msg, "warn", "Aplikasi belum dihubungkan ke database. Silakan coba lagi nanti."); return; }
+  if (!$("f-statement").checked) {
+    showMsg(msg, "err", "Centang pernyataan persetujuan terlebih dahulu."); return;
+  }
+  const file = $("f-attachment").files[0] || null;
+  if (file && file.size > 10 * 1024 * 1024) {
+    showMsg(msg, "err", "Lampiran melebihi 10 MB."); return;
+  }
+  const btn = $("btn-submit");
+  btn.disabled = true; btn.textContent = "Mengirim…";
+  showMsg(msg, "", "");
+  try {
+    const payload = {
+      applicant_name: val("applicant_name"),
+      organization: val("organization"),
+      position: val("position") || null,
+      whatsapp: val("whatsapp"),
+      email: val("email"),
+      address_city: val("address_city") || null,
+      event_name: val("event_name"),
+      category: val("category") || null,
+      venue: val("venue"),
+      venue_address: val("venue_address") || null,
+      start_date: val("start_date"),
+      end_date: val("end_date"),
+      estimated_teams: val("estimated_teams") === "" ? null : Number(val("estimated_teams")),
+      estimated_participants: val("estimated_participants") === "" ? null : Number(val("estimated_participants")),
+      purpose: val("purpose"),
+      notes: val("notes") || null,
+      statement_agreed: true,
+    };
+    const { data, error } = await sb.rpc("submit_application", { payload });
+    if (error) throw error;
+    lastCode = data.code;
+
+    let attachmentMsg = "";
+    if (file) {
+      try {
+        const safeName = file.name.replace(/[^\w.\-]+/g, "_").slice(-80);
+        const path = `${lastCode}/${Date.now()}-${safeName}`;
+        const up = await sb.storage.from("proposals").upload(path, file, { contentType: file.type });
+        if (up.error) throw up.error;
+        const att = await sb.rpc("attach_proposal", {
+          p_code: lastCode, p_contact: payload.whatsapp, p_path: path,
+          p_name: file.name, p_size: file.size, p_mime: file.type,
+        });
+        if (att.error) throw att.error;
+        attachmentMsg = `<div class="alert alert-ok">📎 Lampiran proposal berhasil diunggah.</div>`;
+      } catch (attErr) {
+        attachmentMsg = `<div class="alert alert-warn">Permohonan tercatat, tetapi lampiran gagal diunggah (${esc(friendlyError(attErr))}). Admin tetap menerima permohonan Anda; siapkan proposal bila diminta.</div>`;
+      }
+    }
+    $("success-code").textContent = lastCode;
+    $("success-attachment-msg").innerHTML = attachmentMsg;
+    $("form-ajukan").classList.add("hidden");
+    $("submit-success").classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } catch (err) {
+    showMsg(msg, "err", esc(friendlyError(err)));
+  } finally {
+    btn.disabled = false; btn.textContent = "Kirim Permohonan";
+  }
+});
+$("btn-copy-code").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(lastCode); $("btn-copy-code").textContent = "✅ Tersalin"; }
+  catch { /* abaikan */ }
+});
+$("btn-goto-status").addEventListener("click", () => {
+  $("s-code").value = lastCode;
+  showTab("status");
+});
+
+/* ---------- Cek status ---------- */
+$("form-status").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const msg = $("status-msg"), result = $("status-result");
+  result.innerHTML = "";
+  if (!sb) { showMsg(msg, "warn", "Aplikasi belum dihubungkan ke database."); return; }
+  const btn = $("btn-check");
+  btn.disabled = true; btn.textContent = "Memeriksa…";
+  try {
+    const { data, error } = await sb.rpc("check_application_status", {
+      p_code: $("s-code").value.trim(),
+      p_contact: $("s-contact").value.trim(),
+    });
+    if (error) throw error;
+    if (!data || !data.found) {
+      showMsg(msg, "err", "Permohonan tidak ditemukan. Periksa kembali kode dan WhatsApp/email yang Anda daftarkan.");
+      return;
+    }
+    showMsg(msg, "", "");
+    result.innerHTML = `
+      <h3 style="margin-top:20px">${esc(data.event_name)}</h3>
+      <p>Status: ${badge(data.status)}</p>
+      <dl class="detail">
+        <dt>Kode</dt><dd>${esc(data.code)}</dd>
+        <dt>EO / organisasi</dt><dd>${esc(data.organization)}</dd>
+        <dt>Tanggal event</dt><dd>${esc(fmtDate(data.start_date))} s.d. ${esc(fmtDate(data.end_date))}</dd>
+        <dt>Diajukan</dt><dd>${esc(fmtDateTime(data.created_at))}</dd>
+        ${data.letter_number ? `<dt>Nomor surat</dt><dd><strong>${esc(data.letter_number)}</strong></dd>` : ""}
+        ${data.admin_note ? `<dt>Catatan admin</dt><dd>${esc(data.admin_note)}</dd>` : ""}
+      </dl>
+      ${data.status === "menunggu" ? `<div class="alert alert-info">Permohonan Anda sedang menunggu persetujuan admin. Silakan periksa kembali secara berkala.</div>` : ""}
+      ${data.status === "disetujui" ? `<div class="alert alert-ok">Selamat, permohonan Anda disetujui.${data.letter_number ? " Nomor surat rekomendasi: <strong>" + esc(data.letter_number) + "</strong>." : ""}</div>` : ""}
+      ${data.status === "perlu_revisi" ? `<div class="alert alert-warn">Admin meminta revisi. Perhatikan catatan admin di atas, lalu ajukan permohonan baru dengan data yang sudah diperbaiki.</div>` : ""}
+      ${data.status === "ditolak" ? `<div class="alert alert-err">Mohon maaf, permohonan Anda belum dapat disetujui. Perhatikan catatan admin di atas.</div>` : ""}`;
+  } catch (err) {
+    showMsg(msg, "err", esc(friendlyError(err)));
+  } finally {
+    btn.disabled = false; btn.textContent = "Periksa Status";
+  }
+});
+
+/* ---------- Admin ---------- */
+let adminApps = [];
+let selectedApp = null;
+
+async function refreshAdminSession() {
+  if (!sb) return;
+  const { data } = await sb.auth.getSession();
+  const user = data && data.session ? data.session.user : null;
+  if (user && (user.email || "").toLowerCase() === ADMIN_EMAIL) {
+    $("form-login").classList.add("hidden");
+    $("admin-area").classList.remove("hidden");
+    $("admin-who").textContent = "Masuk sebagai " + user.email;
+    await loadAdminData();
+  } else {
+    if (user) await sb.auth.signOut();
+    $("form-login").classList.remove("hidden");
+    $("admin-area").classList.add("hidden");
+  }
+}
+$("form-login").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const msg = $("login-msg");
+  if (!sb) { showMsg(msg, "warn", "Aplikasi belum dihubungkan ke database."); return; }
+  const btn = $("btn-login");
+  btn.disabled = true; btn.textContent = "Masuk…";
+  try {
+    const { data, error } = await sb.auth.signInWithPassword({
+      email: $("a-email").value.trim(),
+      password: $("a-password").value,
+    });
+    if (error) throw error;
+    if ((data.user.email || "").toLowerCase() !== ADMIN_EMAIL) {
+      await sb.auth.signOut();
+      showMsg(msg, "err", "Akun ini bukan admin PERBASI.");
+      return;
+    }
+    showMsg(msg, "", "");
+    await refreshAdminSession();
+  } catch (err) {
+    showMsg(msg, "err", "Login gagal. Periksa email dan password admin.");
+  } finally {
+    btn.disabled = false; btn.textContent = "Masuk";
+  }
+});
+$("btn-logout").addEventListener("click", async () => {
+  if (sb) await sb.auth.signOut();
+  selectedApp = null; adminApps = [];
+  await refreshAdminSession();
+});
+$("btn-refresh").addEventListener("click", loadAdminData);
+$("admin-search").addEventListener("input", renderAdminList);
+$("admin-filter").addEventListener("change", renderAdminList);
+
+async function loadAdminData() {
+  if (!sb) return;
+  const msg = $("admin-msg");
+  try {
+    const [appsRes, logRes] = await Promise.all([
+      sb.from("applications").select("*").order("created_at", { ascending: false }).limit(300),
+      sb.from("notification_log").select("*").order("created_at", { ascending: false }).limit(50),
+    ]);
+    if (appsRes.error) throw appsRes.error;
+    adminApps = appsRes.data || [];
+    renderAdminList();
+    const logs = logRes.data || [];
+    $("log-body").innerHTML = logs.length ? logs.map((l) => `<tr>
+      <td>${esc(fmtDateTime(l.created_at))}</td>
+      <td>${esc(l.application_code || "-")}<br><span class="muted">${esc(l.event_type)}</span></td>
+      <td>${esc(l.channel)}</td>
+      <td>${l.status === "terkirim" ? "✅ terkirim" : "❌ gagal"}${l.http_status ? " (" + esc(l.http_status) + ")" : ""}</td>
+      <td>${esc((l.detail || "").slice(0, 160))}</td></tr>`).join("")
+      : `<tr><td colspan="5" class="muted">Belum ada log notifikasi.</td></tr>`;
+  } catch (err) {
+    showMsg(msg, "err", esc(friendlyError(err)));
+  }
+}
+function filteredApps() {
+  const q = $("admin-search").value.trim().toLowerCase();
+  const st = $("admin-filter").value;
+  return adminApps.filter((a) =>
+    (!st || a.status === st) &&
+    (!q || [a.code, a.organization, a.event_name, a.applicant_name, a.email, a.whatsapp]
+      .join(" ").toLowerCase().includes(q)));
+}
+function renderAdminList() {
+  const list = filteredApps();
+  const waiting = adminApps.filter((a) => a.status === "menunggu").length;
+  $("admin-count").textContent =
+    `${list.length} permohonan ditampilkan • ${waiting} menunggu persetujuan • total ${adminApps.length}`;
+  $("admin-list").innerHTML = list.length ? list.map((a) => `
+    <button type="button" class="appitem" data-app-id="${esc(a.id)}">
+      <span class="top"><strong>${esc(a.event_name)}</strong>${badge(a.status)}</span>
+      <span class="muted">${esc(a.code)} • ${esc(a.organization)} • ${esc(fmtDate(a.start_date))}</span><br>
+      <span class="muted">Diajukan ${esc(fmtDateTime(a.created_at))} oleh ${esc(a.applicant_name)}</span>
+    </button>`).join("")
+    : `<p class="muted">Tidak ada permohonan yang cocok.</p>`;
+  document.querySelectorAll("[data-app-id]").forEach((el) =>
+    el.addEventListener("click", () => openDetail(el.getAttribute("data-app-id"))));
+}
+function openDetail(id) {
+  selectedApp = adminApps.find((a) => a.id === id) || null;
+  if (!selectedApp) return;
+  const a = selectedApp;
+  const rows = [
+    ["Kode", a.code], ["Status", STATUS_LABEL[a.status] || a.status],
+    ["Penanggung jawab", a.applicant_name], ["EO / organisasi", a.organization],
+    ["Jabatan", a.position], ["WhatsApp", a.whatsapp], ["Email", a.email],
+    ["Alamat / kota", a.address_city], ["Nama event", a.event_name],
+    ["Kategori", a.category], ["Venue", a.venue], ["Alamat venue", a.venue_address],
+    ["Tanggal", fmtDate(a.start_date) + " s.d. " + fmtDate(a.end_date)],
+    ["Estimasi tim / peserta", (a.estimated_teams ?? "-") + " tim / " + (a.estimated_participants ?? "-") + " peserta"],
+    ["Tujuan rekomendasi", a.purpose], ["Catatan pemohon", a.notes],
+    ["Lampiran", a.attachment_name ? `${a.attachment_name} (${Math.round((a.attachment_size || 0) / 1024)} KB)` : "Tidak ada"],
+    ["Diajukan", fmtDateTime(a.created_at)],
+    ["Diputuskan", a.decided_at ? fmtDateTime(a.decided_at) + " oleh " + (a.decided_by || "-") : "-"],
+  ];
+  $("admin-detail").innerHTML =
+    `<p>${badge(a.status)}</p><dl class="detail">` +
+    rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v ?? "-")}</dd>`).join("") + "</dl>";
+  $("d-letter").value = a.letter_number || "";
+  $("d-note").value = a.admin_note || "";
+  $("btn-attachment").disabled = !a.attachment_path;
+  showMsg($("decision-msg"), "", "");
+  $("admin-detail-card").classList.remove("hidden");
+  $("admin-detail-card").scrollIntoView({ behavior: "smooth" });
+}
+document.querySelectorAll("[data-decision]").forEach((btn) =>
+  btn.addEventListener("click", async () => {
+    if (!sb || !selectedApp) return;
+    const status = btn.getAttribute("data-decision");
+    const msg = $("decision-msg");
+    btn.disabled = true;
+    try {
+      const { data: sess } = await sb.auth.getSession();
+      const email = sess && sess.session ? sess.session.user.email : ADMIN_EMAIL;
+      const { error } = await sb.from("applications").update({
+        status,
+        admin_note: $("d-note").value.trim() || null,
+        letter_number: status === "disetujui" ? ($("d-letter").value.trim() || null) : (selectedApp.letter_number || null),
+        decided_at: new Date().toISOString(),
+        decided_by: email,
+      }).eq("id", selectedApp.id);
+      if (error) throw error;
+      showMsg(msg, "ok", `Keputusan tersimpan: <strong>${esc(STATUS_LABEL[status])}</strong>. Pemohon dapat melihatnya di Cek Status.`);
+      await loadAdminData();
+      openDetail(selectedApp.id);
+    } catch (err) {
+      showMsg(msg, "err", esc(friendlyError(err)));
+    } finally {
+      btn.disabled = false;
+    }
+  }));
+$("btn-attachment").addEventListener("click", async () => {
+  if (!sb || !selectedApp || !selectedApp.attachment_path) return;
+  const { data, error } = await sb.storage.from("proposals")
+    .createSignedUrl(selectedApp.attachment_path, 600);
+  if (error || !data) {
+    showMsg($("decision-msg"), "err", "Gagal membuka lampiran: " + esc(friendlyError(error)));
+    return;
+  }
+  window.open(data.signedUrl, "_blank", "noopener");
+});
+async function callNotify(body, btn) {
+  const msg = $("admin-msg");
+  if (!sb) return;
+  const old = btn.textContent;
+  btn.disabled = true; btn.textContent = "Mengirim…";
+  try {
+    const { data, error } = await sb.functions.invoke("notify-perbasi", { body });
+    if (error) {
+      let detail = "";
+      try {
+        const ctx = await error.context?.json();
+        if (ctx?.error) detail = ctx.error;
+      } catch { /* respons error bukan JSON */ }
+      throw new Error(detail || friendlyError(error));
+    }
+    const parts = (data.results || []).map((r) =>
+      `${r.channel}: ${r.status === "terkirim" ? "✅" : "❌"}`).join(" • ");
+    showMsg(msg, data.ok ? "ok" : "warn",
+      `Notifikasi ${esc(data.code || "")} — ${esc(parts)}. Detail ada di Log Notifikasi.`);
+    await loadAdminData();
+  } catch (err) {
+    showMsg(msg, "err", "Gagal memanggil fungsi notifikasi: " + esc(friendlyError(err)));
+  } finally {
+    btn.disabled = false; btn.textContent = old;
+  }
+}
+$("btn-test-notif").addEventListener("click", (e) => callNotify({ action: "test" }, e.currentTarget));
+$("btn-retry-notif").addEventListener("click", (e) => {
+  if (selectedApp) callNotify({ action: "retry", application_id: selectedApp.id }, e.currentTarget);
+});
+$("btn-delete-app").addEventListener("click", async (e) => {
+  if (!sb || !selectedApp) return;
+  const a = selectedApp;
+  const yakin = window.confirm(
+    `Hapus permohonan ${a.code} (${a.event_name || "-"})?\n\n` +
+    "Gunakan untuk pengiriman ganda atau permohonan yang salah. " +
+    "Data permohonan, log notifikasi, dan lampiran proposal akan terhapus permanen dan tidak bisa dikembalikan.");
+  if (!yakin) return;
+  const btn = e.currentTarget;
+  btn.disabled = true; btn.textContent = "Menghapus…";
+  try {
+    if (a.attachment_path) {
+      await sb.storage.from("proposals").remove([a.attachment_path]);
+    }
+    const { error } = await sb.from("applications").delete().eq("id", a.id);
+    if (error) throw error;
+    selectedApp = null;
+    $("admin-detail-card").classList.add("hidden");
+    showMsg($("admin-msg"), "ok", `Permohonan ${esc(a.code)} sudah dihapus.`);
+    await loadAdminData();
+  } catch (err) {
+    showMsg($("decision-msg"), "err", "Gagal menghapus permohonan: " + esc(friendlyError(err)));
+  } finally {
+    btn.disabled = false; btn.textContent = "🗑️ Hapus Permohonan";
+  }
+});
+$("btn-export").addEventListener("click", () => {
+  const cols = ["code","status","applicant_name","organization","position","whatsapp","email",
+    "address_city","event_name","category","venue","venue_address","start_date","end_date",
+    "estimated_teams","estimated_participants","purpose","notes","admin_note","letter_number","created_at"];
+  const cell = (v) => `"${String(v ?? "").replaceAll('"', '""')}"`;
+  const csv = [cols.join(","), ...filteredApps().map((a) => cols.map((c) => cell(a[c])).join(","))].join("\r\n");
+  const url = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" }));
+  const a = document.createElement("a");
+  a.href = url; a.download = "permohonan-perbasi-tarakan.csv"; a.click();
+  URL.revokeObjectURL(url);
+});
+
+refreshAdminSession();
+</script>
+</body>
+</html>
